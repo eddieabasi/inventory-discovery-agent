@@ -1,0 +1,32 @@
+[
+  {
+    "id": "doc-planning-discovery",
+    "title": "Planning-time inventory discovery",
+    "body": "Discovery happens before a campaign is booked. Planners describe the audience, budget, flight dates, and acceptable floor price. The agent retrieves candidate inventory, drops records that fail hard constraints, and ranks the rest with an explanation a planner can defend.",
+    "tags": ["planning", "discovery"]
+  },
+  {
+    "id": "doc-ctv-sports",
+    "title": "Connected TV sports buying notes",
+    "body": "US sports fans are efficiently reached with connected TV during live games and shoulder shows. Q1 flights often pair live CTV with sports highlight pre-roll. Floor CPMs on live CTV sports commonly sit above display, so budget must cover the estimated impression pool at the floor.",
+    "tags": ["ctv", "sports", "us"]
+  },
+  {
+    "id": "doc-brand-safety",
+    "title": "Brand safety tiers",
+    "body": "Premium inventory is sold by publishers with tighter adjacency controls. Standard inventory is acceptable for most brand campaigns but should be reviewed when the brief is sensitive. Discovery explanations should mention the brand safety tier when it differs across the shortlist.",
+    "tags": ["brand-safety"]
+  },
+  {
+    "id": "doc-budget-floor",
+    "title": "Budget and floor price",
+    "body": "Estimated flight cost is floor CPM times estimated impressions divided by 1000. A record is outside budget when that estimate exceeds the campaign budget. A max floor price rejects inventory whose floor CPM is above the planner's ceiling even if a smaller buy might fit the budget.",
+    "tags": ["budget", "pricing"]
+  },
+  {
+    "id": "doc-geo-targeting",
+    "title": "Geo targeting",
+    "body": "Country codes use ISO 3166-1 alpha-2. Inventory matches a geo constraint when at least one requested country is in the record's geos. A GLOBAL geo matches any requested country. Records limited to another country are filtered out.",
+    "tags": ["geo", "targeting"]
+  }
+]
