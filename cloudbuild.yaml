@@ -1,0 +1,42 @@
+# Example Cloud Build pipeline. Running this creates and updates billable GCP resources.
+# Substitute values before use. Do not run it unless you intend to deploy.
+
+substitutions:
+  _REGION: us-central1
+  _SERVICE: inventory-discovery-agent
+  _REPOSITORY: inventory-discovery
+  _RUNTIME_SA: inventory-discovery-run
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+      - --region=${_REGION}
+      - --platform=managed
+      - --service-account=${_RUNTIME_SA}@$PROJECT_ID.iam.gserviceaccount.com
+      - --no-allow-unauthenticated
+      - --set-env-vars=APP_ENV=production,INVENTORY_STORE=postgres,GEMINI_PROVIDER=vertex,EMBEDDING_PROVIDER=vertex,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=${_REGION}
+      - --set-secrets=DATABASE_URL=inventory-discovery-database-url:latest,DISCOVERY_API_TOKEN=inventory-discovery-api-token:latest
+      - --add-cloudsql-instances=$PROJECT_ID:${_REGION}:inventory-discovery-pg
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:$SHORT_SHA
+
+options:
+  logging: CLOUD_LOGGING_ONLY
