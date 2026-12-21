@@ -1,0 +1,16 @@
+{
+  "query": "Reach sports fans in the US during February with connected TV",
+  "budget": 15000,
+  "max_floor_price": 30,
+  "inventory_types": ["ctv", "video"],
+  "targeting": {
+    "geos": ["US"],
+    "demos": ["18-24", "25-34", "35-49"],
+    "interests": ["sports", "fitness"]
+  },
+  "availability": {
+    "start": "2026-02-01",
+    "end": "2026-02-28"
+  },
+  "limit": 3
+}
